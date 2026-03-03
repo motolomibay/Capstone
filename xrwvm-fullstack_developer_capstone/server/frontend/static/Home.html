@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Cars Dealership</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .navbar {
+            background-color: #1a1a2e !important;
+        }
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+        .nav-link.active {
+            font-weight: bold;
+            border-bottom: 2px solid #e94560;
+        }
+        .feature-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .btn-primary-custom {
+            background-color: #e94560;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            color: white;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+        .btn-primary-custom:hover {
+            background-color: #c73855;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Best Cars Dealership</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contact">Contact Us</a></li>
+                    <li class="nav-item" id="loginlink"><a class="nav-link" href="/login">Login</a></li>
+                    <li class="nav-item" id="registerlink"><a class="nav-link" href="/register">Register</a></li>
+                    <li class="nav-item" id="logoutlink" style="display:none;"><a class="nav-link" href="#" onclick="logout()">Logout</a></li>
+                    <li class="nav-item" id="usernamelink" style="display:none;"><span class="nav-link" id="username_display"></span></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Welcome to Best Cars Dealership</h1>
+            <p class="lead mt-3">Find the perfect car from our nationwide network of trusted dealerships</p>
+            <a href="/dealers" class="btn-primary-custom mt-4 d-inline-block">View Dealerships</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <h3>Browse Dealerships</h3>
+                        <p>Explore our nationwide network of trusted car dealerships. Filter by state to find one near you.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <h3>Read Reviews</h3>
+                        <p>Check out reviews from real customers with AI-powered sentiment analysis to help you choose wisely.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card">
+                        <h3>Share Experience</h3>
+                        <p>Purchased a car? Share your experience by writing a review and help others make informed decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <p>&copy; 2024 Best Cars Dealership. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check if user is logged in
+        window.onload = function() {
+            let username = sessionStorage.getItem('username');
+            if (username) {
+                document.getElementById('loginlink').style.display = 'none';
+                document.getElementById('registerlink').style.display = 'none';
+                document.getElementById('logoutlink').style.display = 'block';
+                document.getElementById('usernamelink').style.display = 'block';
+                document.getElementById('username_display').textContent = username;
+            }
+        }
+
+        // Logout function
+        async function logout() {
+            let logout_url = window.location.origin + "/djangoapp/logout";
+            const res = await fetch(logout_url, {
+                method: "GET",
+            });
+
+            const json = await res.json();
+            if (json) {
+                let username = sessionStorage.getItem('username');
+                sessionStorage.removeItem('username');
+                window.location.href = window.location.origin;
+                window.location.reload();
+                alert("Logging out " + username + "...");
+            } else {
+                alert("The user could not be logged out.");
+            }
+        }
+    </script>
+</body>
+</html>

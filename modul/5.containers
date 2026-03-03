@@ -1,0 +1,374 @@
+Hands-on Lab: Add Continuous Integration and Continuous Deployment
+Skills Network Labs (SN Labs) is a virtual lab environment used in this course. Upon clicking the "Launch App" button below, your Username and Email will be passed to SN Labs and will be used in strict accordance with IBM Skills Network Privacy policy, such as for communicating important information to enhance your learning experience.
+
+When you click the "Launch App" below, the Skills Networks lab environment along with the 
+lab instructions
+ will open in a new browser tab.
+
+Add Continuous Integration and Continuous Deployment
+
+Estimated time: 60 minutes
+
+Your team is growing! Management has decided to hire front-end and back-end engineers to ensure features on the roadmap are developed in time for future releases. However, this means that multiple engineers will need to work in parallel on the repository. You are tasked with ensuring the code being pushed to the main branch meets the team coding style and is free of syntax errors.
+
+In this lab, you will add linting to your repository that automatically checks for such errors whenever a developer creates a pull request or merges a branch with the default main branch. Before you dive into the lab, here is a primer on GitHub Actions.
+
+GitHub actions
+GitHub actions provide an event-driven way to automate tasks in your project. There are several kinds of events that you've come across, such as:
+
+push: Runs tasks when someone pushes to a repository branch
+pull_request: Runs tasks when someone creates a pull request (PR). You can also start tasks when certain activities happen, such as:
+PR opened
+PR closed
+PR reopened
+create: Run tasks when someone creates a branch or a tag
+delete: Run tasks when someone deletes a branch or a tag
+manually: Jobs are kicked off manually
+GitHub action components
+In this lab, you can leverage one or more GitHub action components listed below:
+
+Workflows: A collection of jobs you can add to your repository.
+Events: An activity that launches a workflow.
+Jobs: A sequence of one or more steps. Jobs are run in parallel by default.
+Steps: Individual tasks that can run in a job. A step may be an action or a command.
+Actions: The smallest block of a workflow.
+GitHub workflow
+Review the GitHub workflow template below.
+
+
+plaintext
+name: 'Lint Code'
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  lint_python:
+    name: Lint Python Files
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - name: Checkout Repository
+      uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.12
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install flake8
+
+    - name: Print working directory
+      run: pwd
+
+    - name: Run Linter
+      run: |
+        pwd
+        # This command finds all Python files recursively and runs flake8 on them
+        find . -name "*.py" -exec flake8 {} +
+        echo "Linted all the python files successfully"
+
+  lint_js:
+      name: Lint JavaScript Files
+      runs-on: ubuntu-latest
+
+      steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Install Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 14
+
+      - name: Install JSHint
+        run: npm install jshint --global
+
+      - name: Run Linter
+        run: |
+          # This command finds all JavaScript files recursively and runs JSHint on them
+          find ./server/database -name "*.js" -exec jshint {} +
+          echo "Linted all the js files successfully"
+The first line names the workflow.
+The next line defines when this workflow will run. The workflow should run when developers push a change to the main branch or create a PR. These two ways are captured as below:
+Run the below command on push to the main branch (main or master):
+
+plaintext
+push:
+  branches: [master, main]
+Run the below command when PR is created on main branches (main or master):
+
+plaintext
+pull_request:
+  branches: [master, main]
+Next, define all the jobs. There are two jobs in this workflow:
+lint_python: Linting JavaScript function
+lint_js: Linting Python function
+GitHub jobs
+Let's look at GitHub jobs:
+
+lint_python
+
+Set up the Python runtime for the action to run using the actions/setup-python@v4 action
+Install all dependencies using `pip install
+Run the linting command flake8 *.py in all files in server directory recursively
+Print a message saying the linting was completed successfully
+lint_function_js
+
+Set up the Node.js runtime for the action to run using the actions/setup-node@v3action
+Install all JSHint linter npm install jshint.
+Run the linting command on all the .js files in the database directory recursively
+Print a message saying the linting was completed successfully
+Enable GitHub Actions
+To enable GitHub action, log into GitHub and open your forked repo. Next, go to the Actions tab and select Set up a workflow yourself.
+
+Paste the lint code given above inside main.yml and select Commit changes.
+
+Open the Actions tab again, and you will see that the committed changes has automatically started the lint workflow.
+
+Select the workflow run to see the individual jobs and the logs for each job. When the workflow successfully completes, you will see the green tick indicating it went well. A red cross would mean there were errors found in the code while linting.
+
+
+Review the hints given below to resolve usual Linting errors you could come across.
+
+Assessment
+For Option 1: AI-Graded Submission and Evaluation:
+Follow the steps given below
+Start by installing the GitHub CLI (gh) using the commands given below:
+
+bash
+sudo apt update
+Run
+
+bash
+sudo apt install gh
+Run
+Authenticate GitHub CLI using command gh auth login
+Run the below command in your terminal:
+
+
+shell
+gh auth login
+Run
+When prompted, select the options given below:
+
+What account do you want to log into? Select GitHub.com
+
+What is your preferred protocol for Git operations? Select HTTPS
+
+Authenticate Git with your GitHub credentials? Type Y
+
+How would you like to authenticate GitHub CLI? Select Paste an authentication token
+
+If you haven't already you can generate a Personal Access Token (PAT) by following the instructions given in the Hands-on Lab: Generate GitHub personal access token and be sure to include these scopes: repo, read:org and workflow
+
+Paste your authentication token Paste your PAT into the terminal
+
+Note: If you see an error validating token: missing required scope error after entering your PAT, generate a new token and be sure to include these scopes: repo, read:org and workflow
+
+Once done, you should see messages confirming:
+
+Git protocol configured
+Logged in with your GitHub username
+Next, clone your GitHub repository and move into the project's root directory in the terminal.
+To get the list of workflow runs for your GitHub repository run the following command from your project directory in the terminal:
+
+bash
+gh run list
+Run
+When prompted:
+
+
+plaintext
+? Which should be the base repository (used for e.g. querying issues) for this directory?
+Select the repository with your github username.
+
+After the list of workflow runs is displayed, pick the top most run-id from the output and view its details using command below:
+
+
+bash
+gh run view <run-id> --verbose
+Run
+Replace <run-id> with the ID shown in the list.
+
+This will give you detailed information about that workflow run.
+
+Note: Ensure you are inside the correct repository directory and have successfully authenticated using gh auth login before running these commands.
+
+Your output should appear similar to the image below:
+
+
+Copy and paste the terminal output that shows your GitHub Actions workflow running successfully and save it in a text file named CI/CD for the final project submission and evaluation. The output should clearly display the steps executed in the workflow.
+For Option 2: Peer-Graded Submission and Evaluation
+Take a screenshot of the action workflow succeeding and save it as CI/CD.png or CI/CD.jpeg.
+
+Summary
+Congratulations on completing the Lab: Add Continuous Integration and Continuous Deployment! In this lab, you added a linting service to your application. As a result, all new code will automatically get checked for syntax errors, and this will ensure all developers are following the team coding guidelines.
+Overview: Containerize & Deploy to Kubernetes
+In line with the latest trends in technology and to avoid vendor lock-in, your management team is looking to deploy the dealership application to multiple clouds. The application is currently running on Code Engine, but you have been told not all cloud providers have a hosted Code Engine service. You are put in charge to look at containers as a possible way to mitigate this problem as all the big cloud providers have a way to host and manage containers. When containerizing an application, the process includes packaging an application with its relevant environment variables, configuration files, libraries, and software dependencies. The result is a container image that can then be run on a container platform.  You are also asked to use Kubernetes to manage the containerized deployment. Kubernetes is an open-source container orchestration platform that automates the deployment, management, and scaling of applications.
+
+Estimated time: 60 mins
+
+You have made good progress in your assignment thus far! Your Django application is fully functional, and your team is happy. However, your boss has a new request. The company is looking at using containers to manage and deploy the application. Furthermore, the management is interested in using the hybrid cloud strategy, where some applications and services reside on a private cloud and others on a public cloud. To provide a more robust development experience, you are asked to look at Kubernetes to containerize your application. Let's deep dive into it.
+
+Note: Before starting the lab, please Select "Click to expand!" and follow the steps to check and delete previously persisting sessions to avoid any issues while running the lab.
+
+
+Environment Setup
+If the lab environment is reset, clone your git repository.
+
+Open a new terminal, change to the server/database directory, and run the Mongo Express server as done. Refer to the Lab: Implement API endpoints using Express-Mongo if required.
+
+If the sentiment analyzer microservice deployed on Code Engine is unavailable, redeploy it and update the URL wherever required. Rer to the Lab: Create Django Proxy Services Of Backend APIs if required.
+
+Open another new terminal. Change to the server/frontend directory. Build front-end by running the below commands.
+
+
+bash
+npm install
+npm run build
+Add Dockerfile
+Create a Dockerfile in the server directory. The file should have the following steps listed:
+Add a base image
+Add the requirements.txt file
+Install and update Python
+Change the working directory
+Expose port
+Run the command to start the application
+Here is an example file to get you started:
+
+
+plaintext
+    FROM python:3.12.0-slim-bookworm
+
+    ENV PYTHONBUFFERED 1
+    ENV PYTHONWRITEBYTECODE 1
+
+    ENV APP=/app
+
+    # Change the workdir.
+    WORKDIR $APP
+
+    # Install the requirements
+    COPY requirements.txt $APP
+
+    RUN pip3 install -r requirements.txt
+
+    # Copy the rest of the files
+    COPY . $APP
+
+    EXPOSE 8000
+
+    RUN chmod +x /app/entrypoint.sh
+
+    ENTRYPOINT ["/bin/bash","/app/entrypoint.sh"]
+
+    CMD ["gunicorn", "--bind", ":8000", "--workers", "3", "djangoproj.wsgi"]
+Note: Ensure that the contents of the Dockerfile are indented as above.
+
+Notice that the second-to-last command in the Dockerfile refers to entrypoint.sh. Create this file in the server directory. This file should containt the content given below:
+
+plaintext
+#!/bin/sh
+
+# Make migrations and migrate the database.
+echo "Making migrations and migrating the database. "
+python manage.py makemigrations --noinput
+python manage.py migrate --noinput
+python manage.py collectstatic --noinput
+exec "$@"
+
+Build and Push Image to Container Registry
+You must recall how to build your image and push it to the IBM Cloud Image Registry (ICR). You need to do the same here and then refer to this image in your Kubernetes deployment file.
+
+Please export your SN Labs namespace and print it on the console as below:
+
+bash
+MY_NAMESPACE=$(ibmcloud cr namespaces | grep sn-labs-)
+echo $MY_NAMESPACE
+Run
+Perform a docker build with the Dockerfile in the current directory.
+
+
+bash
+docker build -t us.icr.io/$MY_NAMESPACE/dealership .
+Run
+Next, push the image to the container registry:
+
+
+plaintext
+docker push us.icr.io/$MY_NAMESPACE/dealership
+
+Add Deployment Artifacts
+Create a deployment.yaml file in the server directory to create the deployment and the service. It should look something like this:
+
+
+plaintext
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    run: dealership
+  name: dealership
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      run: dealership
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        run: dealership
+    spec:
+      containers:
+      - image: us.icr.io/your-name-space/dealership:latest
+        imagePullPolicy: Always
+        name: dealership
+        ports:
+        - containerPort: 8000
+          protocol: TCP
+      restartPolicy: Always
+Enter your SN Labs namespace in place of your-name-space in the above file.
+
+Deploy the Application
+Create the deployment using the following command and your deployment file:
+
+
+plaintext
+kubectl apply -f deployment.yaml
+Normally, we would add a service to our deployment; however, we will use port-forwarding in this environment to see the running application.
+
+
+plaintext
+kubectl port-forward deployment.apps/dealership 8000:8000
+Note: If you see any errors, please wait for some time and run the command again.
+
+Click Dealership Application button below or click the Skills Network button on the right; it will open the "Skills Network Toolbox". Then click OTHER, then Launch Application. From there, you should be able to enter the port as 8000 and launch to see the running application, log in, view the dealers, review the dealers, and logout.
+
+Dealership Application
+
+Submission
+For both Option 1: AI-Graded Submission and Evaluation and For Option 2: Peer-Graded Submission and Evaluation
+
+Copy the deployment URL of the application running in the lab Kubernetes cluster and save it in a text file named deploymentURL for submission.
+
+Take the following screenshots with the deployed application. Ensure that the address bar is visible in all the screenshots and that the address bar is the same as the URL copied above and submitted.
+
+Take a screenshot of the homepage with the login screen and save it as deployed_landingpage.png or deployed_landingpage.jpeg
+Login with a credential you created earlier. This would also be copied into the deployment as it is an SQLite file. Take a screenshot of the homepage while the user is logged in. Make sure the screenshot clearly shows the username of the logged-in user, and save it as deployed_loggedin.png or deployed_loggedin.jpeg
+Select on any dealer to show the dealer details along with reviews. Take a screenshot and save it as deployed_dealer_detail.png or deployed_dealer_detail.jpeg
+Add a review for any one of the dealers. Take a screenshot showing the review and the sentiment added to the details page, and save it as deployed_add_review.png or deployed_add_review.jpeg
+Summary
+Congratulations on completing the Lab:Containerize your Application! In this lab, you've containerize your applicatins using Dockerfiles.

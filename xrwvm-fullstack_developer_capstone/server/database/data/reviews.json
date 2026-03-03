@@ -1,0 +1,114 @@
+{
+  "reviews": [
+    {
+      "id": 1,
+      "name": "John Smith",
+      "dealership": 1,
+      "review": "Fantastic service! The staff was incredibly helpful and made the entire process smooth.",
+      "purchase": true,
+      "purchase_date": "02/16/2024",
+      "car_make": "Toyota",
+      "car_model": "Camry",
+      "car_year": 2023
+    },
+    {
+      "id": 2,
+      "name": "Jane Doe",
+      "dealership": 1,
+      "review": "Great selection of cars but the wait time was a bit long.",
+      "purchase": true,
+      "purchase_date": "01/10/2024",
+      "car_make": "NISSAN",
+      "car_model": "Pathfinder",
+      "car_year": 2023
+    },
+    {
+      "id": 3,
+      "name": "Mike Johnson",
+      "dealership": 2,
+      "review": "Excellent experience. Fair pricing and no hidden fees.",
+      "purchase": true,
+      "purchase_date": "03/05/2024",
+      "car_make": "Mercedes",
+      "car_model": "C-Class",
+      "car_year": 2023
+    },
+    {
+      "id": 4,
+      "name": "Sarah Williams",
+      "dealership": 2,
+      "review": "The dealership was clean and professional. Highly recommend!",
+      "purchase": true,
+      "purchase_date": "12/20/2023",
+      "car_make": "Audi",
+      "car_model": "A4",
+      "car_year": 2023
+    },
+    {
+      "id": 5,
+      "name": "David Brown",
+      "dealership": 3,
+      "review": "Average experience. Nothing special but got the job done.",
+      "purchase": true,
+      "purchase_date": "11/15/2023",
+      "car_make": "Kia",
+      "car_model": "Sorrento",
+      "car_year": 2023
+    },
+    {
+      "id": 6,
+      "name": "Emily Davis",
+      "dealership": 4,
+      "review": "Terrible customer service. Would not recommend this dealership to anyone.",
+      "purchase": false,
+      "purchase_date": "10/01/2023",
+      "car_make": "Toyota",
+      "car_model": "Corolla",
+      "car_year": 2023
+    },
+    {
+      "id": 7,
+      "name": "Robert Wilson",
+      "dealership": 5,
+      "review": "Best car buying experience I have ever had. The team went above and beyond!",
+      "purchase": true,
+      "purchase_date": "09/22/2023",
+      "car_make": "NISSAN",
+      "car_model": "Qashqai",
+      "car_year": 2023
+    },
+    {
+      "id": 8,
+      "name": "Lisa Anderson",
+      "dealership": 6,
+      "review": "Good selection but prices were a bit high compared to other dealers.",
+      "purchase": true,
+      "purchase_date": "08/18/2023",
+      "car_make": "Mercedes",
+      "car_model": "E-Class",
+      "car_year": 2023
+    },
+    {
+      "id": 9,
+      "name": "James Taylor",
+      "dealership": 7,
+      "review": "The staff was friendly and knowledgeable. Quick and easy process.",
+      "purchase": true,
+      "purchase_date": "07/30/2023",
+      "car_make": "Audi",
+      "car_model": "A6",
+      "car_year": 2023
+    },
+    {
+      "id": 10,
+      "name": "Amanda Martinez",
+      "dealership": 8,
+      "review": "Horrible experience. The car had issues right after purchase.",
+      "purchase": true,
+      "purchase_date": "06/14/2023",
+      "car_make": "Kia",
+      "car_model": "Carnival",
+      "car_year": 2023
+    }
+  ]
+}

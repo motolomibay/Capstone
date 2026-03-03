@@ -1,0 +1,124 @@
+{
+  "dealerships": [
+    {
+      "id": 1,
+      "city": "El Paso",
+      "state": "Texas",
+      "st": "TX",
+      "address": "3951 Auer Bypass Suite 870",
+      "zip": "79936",
+      "lat": "31.7012",
+      "long": "-106.3024",
+      "short_name": "ElPaso Motors",
+      "full_name": "El Paso Best Cars"
+    },
+    {
+      "id": 2,
+      "city": "Wichita",
+      "state": "Kansas",
+      "st": "KS",
+      "address": "321 E. Kellogg Dr",
+      "zip": "67202",
+      "lat": "37.6872",
+      "long": "-97.3301",
+      "short_name": "Wichita Auto",
+      "full_name": "Wichita Best Cars"
+    },
+    {
+      "id": 3,
+      "city": "Portland",
+      "state": "Oregon",
+      "st": "OR",
+      "address": "851 Sandy Blvd",
+      "zip": "97232",
+      "lat": "45.5051",
+      "long": "-122.6750",
+      "short_name": "Portland Cars",
+      "full_name": "Portland Best Cars"
+    },
+    {
+      "id": 4,
+      "city": "Houston",
+      "state": "Texas",
+      "st": "TX",
+      "address": "7823 Katy Freeway",
+      "zip": "77024",
+      "lat": "29.7604",
+      "long": "-95.3698",
+      "short_name": "Houston Motors",
+      "full_name": "Houston Best Cars"
+    },
+    {
+      "id": 5,
+      "city": "Topeka",
+      "state": "Kansas",
+      "st": "KS",
+      "address": "1523 SW Topeka Blvd",
+      "zip": "66612",
+      "lat": "39.0473",
+      "long": "-95.6752",
+      "short_name": "Topeka Auto",
+      "full_name": "Topeka Best Cars"
+    },
+    {
+      "id": 6,
+      "city": "Seattle",
+      "state": "Washington",
+      "st": "WA",
+      "address": "12345 Aurora Ave N",
+      "zip": "98133",
+      "lat": "47.6062",
+      "long": "-122.3321",
+      "short_name": "Seattle Motors",
+      "full_name": "Seattle Best Cars"
+    },
+    {
+      "id": 7,
+      "city": "Denver",
+      "state": "Colorado",
+      "st": "CO",
+      "address": "9876 Colfax Ave",
+      "zip": "80220",
+      "lat": "39.7392",
+      "long": "-104.9903",
+      "short_name": "Denver Auto",
+      "full_name": "Denver Best Cars"
+    },
+    {
+      "id": 8,
+      "city": "Phoenix",
+      "state": "Arizona",
+      "st": "AZ",
+      "address": "4567 Camelback Rd",
+      "zip": "85018",
+      "lat": "33.4484",
+      "long": "-112.0740",
+      "short_name": "Phoenix Cars",
+      "full_name": "Phoenix Best Cars"
+    },
+    {
+      "id": 9,
+      "city": "Chicago",
+      "state": "Illinois",
+      "st": "IL",
+      "address": "2345 Michigan Ave",
+      "zip": "60616",
+      "lat": "41.8781",
+      "long": "-87.6298",
+      "short_name": "Chicago Motors",
+      "full_name": "Chicago Best Cars"
+    },
+    {
+      "id": 10,
+      "city": "Miami",
+      "state": "Florida",
+      "st": "FL",
+      "address": "6789 Biscayne Blvd",
+      "zip": "33138",
+      "lat": "25.7617",
+      "long": "-80.1918",
+      "short_name": "Miami Auto",
+      "full_name": "Miami Best Cars"
+    }
+  ]
+}

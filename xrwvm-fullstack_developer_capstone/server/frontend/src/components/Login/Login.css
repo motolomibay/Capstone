@@ -1,0 +1,58 @@
+.login_container {
+  margin: 50px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.header .text {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1a1a2e;
+}
+
+.inputs {
+  margin: 20px 0;
+}
+
+.input {
+  margin: 15px 0;
+}
+
+.input_field {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.submit_panel {
+  margin-top: 20px;
+}
+
+.submit {
+  width: 100%;
+  padding: 12px;
+  background-color: #e94560;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.submit:hover {
+  background-color: #c73855;
+}
+
+.signup_link {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.signup_link a {
+  color: #0f3460;
+  text-decoration: none;
+}
